@@ -6,7 +6,6 @@ const userSchema = new Schema(
     password: {
       type: String,
       trim: true,
-      unique: true,
       required: true,
     },
     username: { type: String, trim: true },

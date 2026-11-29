@@ -60,6 +60,10 @@ export const refreshUserSession = async (req, res) => {
     refreshToken,
   });
 
+  if (!session) {
+    throw createHttpError(401, 'Session not found');
+  }
+
   const expiredToken = session.refreshTokenValidUntil < new Date();
 
   if (expiredToken) {
@@ -70,8 +74,10 @@ export const refreshUserSession = async (req, res) => {
     throw createHttpError(401, 'Session token expired');
   }
 
-  const newSession = createSession(session.userId);
-  setSessionCookies(newSession);
+  await session.deleteOne();
+
+  const newSession = await createSession(session.userId);
+  setSessionCookies(res, newSession);
 
   res.status(200).json({ message: 'Session refreshed' });
 };
