@@ -2,7 +2,7 @@ import { model, Schema } from 'mongoose';
 
 const sessionShema = new Schema(
   {
-    sessionId: { type: String, required: true },
+    userId: { type: Schema.Types.ObjectId, required: true },
     accessToken: { type: String, required: true },
     refreshToken: { type: String, required: true },
     accessTokenValidUntil: { type: Date, required: true },
