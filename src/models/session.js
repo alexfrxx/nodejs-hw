@@ -1,6 +1,6 @@
 import { model, Schema } from 'mongoose';
 
-const sessionShema = new Schema(
+const sessionSchema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, required: true },
     accessToken: { type: String, required: true },
@@ -11,4 +11,4 @@ const sessionShema = new Schema(
   { timestamps: true },
 );
 
-export const Session = model('Session', sessionShema);
+export const Session = model('Session', sessionSchema);
