@@ -7,7 +7,7 @@ import { sendEmail } from '../utils/sendMail.js';
 import jwt from 'jsonwebtoken';
 import handlebars from 'handlebars';
 import path from 'node:path';
-import fs from 'node:fs';
+import fs from 'node:fs/promises';
 
 export const registerUser = async (req, res) => {
   const { email, password } = await req.body;
@@ -121,7 +121,7 @@ export const requestResetEmail = async (req, res) => {
 
   const templatePath = path.resolve('src/templates/reset-password-email.html');
 
-  const templateSource = await fs.readFile(templatePath, 'utf-8');
+  const templateSource = await fs.promises.readFile(templatePath, 'utf-8');
 
   const template = handlebars.compile(templateSource);
 
