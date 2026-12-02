@@ -8,6 +8,7 @@ import { connectMongoDB } from './db/connectMongoDB.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import notesRouter from './routes/notesRoutes.js';
 import userRouter from './routes/authRoutes.js';
+import avatarRouter from './routes/userRoutes.js';
 import cookieParser from 'cookie-parser';
 
 const app = express();
@@ -20,6 +21,7 @@ app.use(cookieParser());
 
 app.use(notesRouter);
 app.use(userRouter);
+app.use(avatarRouter);
 
 app.use(notFoundHandler);
 
