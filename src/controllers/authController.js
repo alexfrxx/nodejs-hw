@@ -121,7 +121,7 @@ export const requestResetEmail = async (req, res) => {
 
   const templatePath = path.resolve('src/templates/reset-password-email.html');
 
-  const templateSource = await fs.promises.readFile(templatePath, 'utf-8');
+  const templateSource = await fs.readFile(templatePath, 'utf-8');
 
   const template = handlebars.compile(templateSource);
 
