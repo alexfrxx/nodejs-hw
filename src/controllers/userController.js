@@ -3,8 +3,8 @@ import { saveFileToCloudinary } from '../utils/saveFileToCloudinary.js';
 import { User } from '../models/user.js';
 
 export const updateUserAvatar = async (req, res) => {
-  const { file } = req.file;
-  const { user } = req.user;
+  const file = req.file;
+  const user = req.user;
 
   if (!file) {
     throw createHttpError(400, 'No file');
@@ -18,5 +18,5 @@ export const updateUserAvatar = async (req, res) => {
     { returnDocument: 'after' },
   );
 
-  res.status(200).json({ url: user.avatar });
+  res.status(200).json({ url: updatedUser.avatar });
 };
